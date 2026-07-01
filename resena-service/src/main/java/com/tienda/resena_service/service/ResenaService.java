@@ -1,14 +1,15 @@
 package com.tienda.resena_service.service;
 
-import com.tienda.resena_service.model.Resena;
-import com.tienda.resena_service.repository.ResenaRepository;
+import java.util.List;
+import java.util.NoSuchElementException;
+
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
-import java.util.List;
-import java.util.NoSuchElementException;
+import com.tienda.resena_service.model.Resena;
+import com.tienda.resena_service.repository.ResenaRepository;
 
 @Service
 public class ResenaService {
@@ -27,7 +28,7 @@ public class ResenaService {
                 .orElseThrow(() -> new NoSuchElementException("Reseña no encontrada con id: " + id));
     }
 
-    // Regla de negocio: un usuario no puede reseñar el mismo producto dos veces
+  
     public Resena crear(Resena resena) {
         boolean yaExiste = repository.findByProductoIdAndUsuarioId(
                 resena.getProductoId(), resena.getUsuarioId()).isPresent();
@@ -44,7 +45,7 @@ public class ResenaService {
         return guardada;
     }
 
-    // Regla de negocio: calcular promedio de calificación de un producto
+ 
     public double promedioCalificacion(Long productoId) {
         List<Resena> resenas = repository.findByProductoId(productoId);
         if (resenas.isEmpty()) return 0.0;
