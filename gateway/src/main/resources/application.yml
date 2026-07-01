@@ -1,0 +1,78 @@
+server:
+  port: 9090
+
+spring:
+  application:
+    name: api-gateway
+  cloud:
+    gateway:
+      mvc:
+        routes:
+          - id: usuario-service
+            uri: http://localhost:8081
+            predicates:
+              - Path=/usuarios/**
+            filters:
+              - StripPrefix=0
+
+          - id: producto-service
+            uri: http://localhost:8082
+            predicates:
+              - Path=/productos/**
+            filters:
+              - StripPrefix=0
+
+          - id: carrito-service
+            uri: http://localhost:8083
+            predicates:
+              - Path=/carritos/**
+            filters:
+              - StripPrefix=0
+
+          - id: pagos-service
+            uri: http://localhost:8084
+            predicates:
+              - Path=/pagos/**
+            filters:
+              - StripPrefix=0
+
+          - id: pedido-service
+            uri: http://localhost:8085
+            predicates:
+              - Path=/pedidos/**
+            filters:
+              - StripPrefix=0
+          - id: inventario-service
+            uri: http://localhost:8086
+            predicates:
+              - Path=/movimientos/**
+            filters:
+              - StripPrefix=0
+
+          - id: envio-service
+            uri: http://localhost:8087
+            predicates:
+              - Path=/envios/**
+            filters:
+              - StripPrefix=0
+
+          - id: notificacion-service
+            uri: http://localhost:8088
+            predicates:
+              - Path=/notificaciones/**
+            filters:
+              - StripPrefix=0
+
+          - id: resena-service
+            uri: http://localhost:8089
+            predicates:
+              - Path=/resenas/**
+            filters:
+              - StripPrefix=0
+
+          - id: cupon-service
+            uri: http://localhost:8090
+            predicates:
+              - Path=/cupones/**
+            filters:
+              - StripPrefix=0
